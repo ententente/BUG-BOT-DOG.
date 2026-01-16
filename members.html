@@ -1,0 +1,79 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>members</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- jQuery + jQuery UI from CDN -->
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/smoothness/jquery-ui.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+</head>
+<body>
+
+    <div class="paper-overlay"></div>
+
+
+  <div class="global-overlay">
+    <a class="overlay-bug" href="index.html" aria-label="Back to home">
+      <img src="IMG/CURSOR/ATTENTION.png" alt="Bug photo">
+    </a>
+    <div class="overlay-cursors">
+    <div class="cursor-container">
+        <div class="cursor-item">
+            <img src="IMG/CURSOR/BOT%20CUR.png" alt="Bot Cursor">
+            <div class="textbubble">I am the Bot Cursor!</div>
+        </div>
+
+        <div class="cursor-item">
+            <img src="IMG/CURSOR/BUG%20CUR.png" alt="Bug Cursor">
+            <div class="textbubble">I am the Bug Cursor!</div>
+        </div>
+
+        <div class="cursor-item">
+            <img src="IMG/CURSOR/DOG%20CUR.png" alt="Dog Cursor">
+            <div class="textbubble">I am the Dog Cursor!</div>
+        </div>
+
+        <div class="cursor-item">
+            <a href="space.html">
+              <img src="IMG/CURSOR/_!_ CURSOR.png" alt="Special Cursor">
+            </a>
+            <div class="textbubble">I am the Special Cursor!</div>
+        </div>
+    </div>
+    </div>
+  </div>
+  <!-- End overlay -->
+
+  <main class="layout members-layout">
+    <section class="covers-column members-column">
+      <article class="member-block" rel="BOT">
+        <h2>BOT</h2>
+        <div id="typedtextBOT"></div>
+        <img src="IMG/ANGRY BOT.png" alt="BOT">
+      </article>
+
+      <article class="member-block" rel="BUG">
+        <h2>BUG</h2>
+        <div id="typedtextBUG"></div>
+        <img src="IMG/ANGRY _.png" alt="BUG">
+      </article>
+
+      <article class="member-block" rel="DOG">
+        <h2>DOG</h2>
+        <div id="typedtextDOG"></div>
+        <img src="IMG/ANGRY DOG.png" alt="DOG">
+      </article>
+    </section>
+
+    <aside class="thumbs-column member-buttons" aria-label="Member buttons">
+      <button class="member-btn member-btn-compact" onclick="startTypewriter('BOT')">BOT</button>
+      <button class="member-btn member-btn-compact" onclick="startTypewriter('BUG')">BUG</button>
+      <button class="member-btn member-btn-compact" onclick="startTypewriter('DOG')">DOG</button>
+    </aside>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
