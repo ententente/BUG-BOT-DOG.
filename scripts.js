@@ -1,4 +1,4 @@
-//rotated text
+// rotated text
 var container = document.querySelector('.rotatedText');
 
 if (container) {
@@ -10,12 +10,12 @@ if (container) {
     .join('<br>');
 }
 
-//draggability      
+// draggability      
 $(document).ready(function() {
-    $('#divContainer').draggable();
+  $('#divContainer').draggable();
 });
 
-//typed text - multiple characters
+// typed text - multiple characters
 var typewriterData = {
   DOG: {
     text: [
@@ -43,7 +43,6 @@ var typewriterData = {
       "<b>of a different band so bad that they should do it themselves.</b><s>You didn't suggest you screamed.</s>",
       "<b>Get over it.</b> Seems to be important to them.<b>It is, always has been. This what it's all about</b>",
       "<b>for me. Stupid observation.</b>  Bot loves to stagedive at shows. And is spectacularly bad at it at that.",
-
     ],
     state: { iSpeed: 100, iIndex: 0, iArrLength: 0, iScrollAt: 20, iTextPos: 0, sContents: '', iRow: 0, timeoutId: null }
   },
@@ -66,6 +65,43 @@ var typewriterData = {
       "instrument. At least she's making something physical.</b>  <s> And Writing isn't?</s>  <b>Don't you agree",
       "that it feels different. What you're doing is a lot more literal. I'm just saying.</b>",
       "Bugs favorite food is anything with apples. <u>How come this also be relevant??</u>"
+    ],
+    state: { iSpeed: 120, iIndex: 0, iArrLength: 0, iScrollAt: 20, iTextPos: 0, sContents: '', iRow: 0, timeoutId: null }
+  },
+  SPACE1: {
+    text: [
+      "Throw yourself off the edge of a cliff, will you?",
+      "Not to finish anything off.",
+      "But because you had never seen an open space like that before.",
+      "ENDLESS.",
+      "And you wanted to feel it engulf you. Swallow infinity.",
+      "I fall as I write this."
+    ],
+    state: { iSpeed: 120, iIndex: 0, iArrLength: 0, iScrollAt: 20, iTextPos: 0, sContents: '', iRow: 0, timeoutId: null }
+  },
+  SPACE2: {
+    text: [
+      "I for my part write like I bleed every month.",
+      "With pain that replenishes. I am the ENDLESS space.",
+      "Ive walked with some beautiful men in the course of my life",
+      "and have become many. Multiple even.",
+      "Sometimes we don't want what we wanted and sometimes we do.",
+      "Sometimes we just don't know.",
+      "Every time im pushed down I stand up and take more.",
+      "But you know.",
+      "Someday id like very much to not be pushed down anymore."
+    ],
+    state: { iSpeed: 120, iIndex: 0, iArrLength: 0, iScrollAt: 20, iTextPos: 0, sContents: '', iRow: 0, timeoutId: null }
+  },
+  SPACE3: {
+    text: [
+      "I wait for the day I'd have completely unlearnt fear.",
+      "I want to live somewhere,",
+      "be someone to whom space is inherent. A given.",
+      "Whenever I reclaim space I'm scared that it might be provisional",
+      "and that I'd have to give it back one day.",
+      "What did they receive from putting me in my place.",
+      "Did they ever have the chance to get theirs?"
     ],
     state: { iSpeed: 120, iIndex: 0, iArrLength: 0, iScrollAt: 20, iTextPos: 0, sContents: '', iRow: 0, timeoutId: null }
   }
@@ -125,6 +161,9 @@ function typewriter(character) {
     if (state.iIndex != aText.length) {
       state.iArrLength = aText[state.iIndex].length;
       state.timeoutId = setTimeout(function() { typewriter(character); }, 500);
+    } else {
+      // finished all lines
+      if (data.onComplete) data.onComplete();
     }
   } else {
     state.timeoutId = setTimeout(function() { typewriter(character); }, state.iSpeed);
@@ -152,23 +191,71 @@ document.addEventListener("DOMContentLoaded", () => {
   const revealContent = document.getElementById("reveal-content");
   let started = false;
 
-  if (!header || !revealContent || stages.some(s => !s)) return;
+  if (header && revealContent && !stages.some(s => !s)) {
+    header.style.cursor = "pointer";
 
-  header.style.cursor = "pointer";
+    header.addEventListener("click", () => {
+      if (started) return;
+      started = true;
 
-  header.addEventListener("click", () => {
-    if (started) return;
-    started = true;
+      // step timings
+      stages[0].style.opacity = 1;               // show BODER
+      setTimeout(() => stages[1].style.opacity = 1, 600);   // show BODER2
+      setTimeout(() => stages[2].style.opacity = 1, 1200);  // show BODER3
 
-    // step timings
-    stages[0].style.opacity = 1;               // show BODER
-    setTimeout(() => stages[1].style.opacity = 1, 600);   // show BODER2
-    setTimeout(() => stages[2].style.opacity = 1, 1200);  // show BODER3
+      setTimeout(() => {
+        revealContent.classList.add("revealed");
+        // Optional fade-out of buildup layers after reveal:
+        setTimeout(() => stages.forEach(s => s.style.opacity = 0), 800);
+      }, 1800);
+    });
+  }
+});
 
-    setTimeout(() => {
-      revealContent.classList.add("revealed");
-      // Optional fade-out of buildup layers after reveal:
-      setTimeout(() => stages.forEach(s => s.style.opacity = 0), 800);
-    }, 1800);
+document.addEventListener('DOMContentLoaded', () => {
+  // lineup switcher (leave as-is)
+  const btn = document.getElementById('switch-lineup');
+  const lineups = Array.from(document.querySelectorAll('.lineup-container'));
+  if (btn && lineups.length) {
+    let idx = lineups.findIndex(l => l.classList.contains('active'));
+    if (idx === -1) idx = 0;
+
+    btn.addEventListener('click', () => {
+      lineups[idx].classList.remove('active');
+      idx = (idx + 1) % lineups.length;
+      lineups[idx].classList.add('active');
+    });
+  }
+
+  // space page typing buttons with progressive unlock
+  const spaceButtons = [
+    { btn: document.getElementById('spaceBtn1'), char: 'SPACE1', destId: 'typedtextSPACE1' },
+    { btn: document.getElementById('spaceBtn2'), char: 'SPACE2', destId: 'typedtextSPACE2' },
+    { btn: document.getElementById('spaceBtn3'), char: 'SPACE3', destId: 'typedtextSPACE3' },
+  ];
+
+  const onComplete = {
+    SPACE1: () => {
+      const n = document.getElementById('spaceBtn2');
+      if (n) n.style.display = 'inline-block';
+    },
+    SPACE2: () => {
+      const n = document.getElementById('spaceBtn3');
+      if (n) n.style.display = 'inline-block';
+    },
+    SPACE3: () => {}
+  };
+
+  spaceButtons.forEach(entry => {
+    if (entry.btn) {
+      entry.btn.addEventListener('click', () => {
+        const dest = document.getElementById(entry.destId);
+        if (dest) dest.innerHTML = '';
+        if (typewriterData[entry.char]) {
+          typewriterData[entry.char].onComplete = onComplete[entry.char];
+        }
+        startTypewriter(entry.char);
+      });
+    }
   });
 });

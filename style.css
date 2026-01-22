@@ -95,9 +95,8 @@ body {
 .tape-section:last-of-type::before { transform: rotate(45deg); left: -4vmin; bottom: 0; }
 
 .nav-container {
-  position: sticky;
-  top: 50px;
-  transform: translateY(-50%) rotate(1deg);
+  position: absolute;
+  transform: translateY(0) rotate(1deg);
   width: min(250px, 90vw);
   background: #ffc107;
   border: 3px solid #fff;
@@ -105,7 +104,7 @@ body {
   padding: 16px;
   z-index: 200;
   pointer-events: auto;
-  display: flex;
+  display: block;
   flex-direction: column;
   gap: 16px;
 }
@@ -169,8 +168,6 @@ body {
     font-style: normal;
 }
 
-.indexTextBox
-
 #indexText {
   position: relative;
   font-size: 2rem;
@@ -191,15 +188,17 @@ body {
 .spaceText1 {
   position: sticky;
   top: 0;
-  background-color: green;
-  border: 2px solid #4CAF50;
+  color: #fff;
   width: 60vw;
+  text-align: center;
+  rotate: 3deg;
 }
 
 .spaceText2{
   position: relative;
   rotate: 2deg;
   display: block;
+  color: #fff;
   margin-bottom: 20px;
   margin-left: 0px;
 }
@@ -207,6 +206,7 @@ body {
 .spaceText3{
   position: relative;
   rotate: 1deg;
+  color: #fff;
   display: block;
   margin-left: 300px; 
 }
@@ -631,3 +631,110 @@ img:hover,
   display: block;
 }
 
+.stagebackdrop {
+  position: fixed;
+  width:100vw;
+  height: auto;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.stagebackdrop img{
+  width: 100%;
+}
+
+.crowd {
+  position: fixed;
+  width:100vw;
+  height: auto;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9000;
+}
+
+.crowd img{
+  width: 100%;
+}
+
+.us-button{
+  display: block;
+  margin: auto;
+  text-align: center;
+  margin-top: 12px;
+  padding: 10px 16px;
+  font-size: 6rem;
+  font-family: 'Facade', sans-serif;
+  background: var(--pink);
+  color: #fff;
+  border: 2px solid #fff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  rotate: 2deg;
+}
+
+/* Lineup switcher */
+.overlay-lineup {
+  position: absolute;    /* anchor on the page */
+  width: fit-content;
+  height: auto;          /* let it grow to the images */
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  pointer-events: auto;
+  z-index: 100;
+}
+.overlay-lineup img {
+  width: 200px;
+  height: auto;
+}
+
+.lineup1-container {
+  display: flex;
+  gap: 16px;
+  padding: 0px;
+  align-items: center;
+  background-color: #ffc107;
+  border: solid 3px #fff;
+}
+
+.lineup2-container {
+  display: flex;
+  gap: 16px;
+  padding: 0px;
+  align-items: center;
+  background-color: var(--pink);
+  border: solid 3px #fff;
+}
+
+.lineup3-container {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  align-items: center;
+}
+
+.lineup-item {
+  position: relative;
+  display: inline-block;
+}
+
+.lineup-item img {
+  width: 300px;
+  height: auto;
+  cursor: pointer;
+}
+
+.lineup-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+}
+
+.lineup-container.active {
+  display: flex;   /* show as flex so gaps apply */
+  gap: 16px;
+}
