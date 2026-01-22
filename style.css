@@ -147,7 +147,7 @@ body {
   z-index: 400;
   cursor: move;
   display: block;
-  margin: 0 auto;
+  /* margin: 0 auto; */
 }
 
 #header {
@@ -737,4 +737,20 @@ img:hover,
 .lineup-container.active {
   display: flex;   /* show as flex so gaps apply */
   gap: 16px;
+}
+
+.switch-lineup {
+  display: block;
+  margin: auto;
+  text-align: center;
+  margin-top: 12px;
+  padding: 10px 16px;
+  font-size: 6rem;
+  font-family: 'Facade', sans-serif;
+  background: var(--pink);
+  color: #fff;
+  border: 2px solid #fff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  rotate: 2deg;
 }
