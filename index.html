@@ -33,24 +33,24 @@
       <div class="cursor-container">
           <div class="cursor-item">
               <img src="IMG/CURSOR/BOT%20CUR.png" alt="Bot Cursor">
-              <div class="textbubble">I am the Bot Cursor!</div>
+              <div class="textbubble"><b>THIS IS MY BAND</b></div>
           </div>
 
           <div class="cursor-item">
               <img src="IMG/CURSOR/BUG%20CUR.png" alt="Bug Cursor">
-              <div class="textbubble">I am the Bug Cursor!</div>
+              <div class="textbubble"><u>A BIT INVASIVE ISN'T IT</u></div>
           </div>
 
           <div class="cursor-item">
               <img src="IMG/CURSOR/DOG%20CUR.png" alt="Dog Cursor">
-              <div class="textbubble">I am the Dog Cursor!</div>
+              <div class="textbubble"><i>I am happy to be here</i></div>
           </div>
 
           <div class="cursor-item">
               <a href="space.html">
                 <img src="IMG/CURSOR/_!_ CURSOR.png" alt="Special Cursor">
               </a>
-              <div class="textbubble">I am the Special Cursor!</div>
+              <div class="textbubble"><s>i have no role really</s></div>
           </div>
       </div>
       </div>
@@ -58,8 +58,6 @@
 
     <div id="main">
       <img id="border" src="IMG/BODER.png">
-
-      <img id='band' src="IMG/BAND+BACKDROP.png">
 
       <a class="us-button" href="thisisus.html">THIS IS US</a>
 
@@ -78,8 +76,66 @@
   </div>
 </div>  
 
-  <script src="scripts.js">
+  <button id="switch-lineup" class="switch-lineup">press to change the lineup</button>
 
-  </script>
+  <div class="overlay-lineup">
+    <div class="lineup-container lineup1 active">
+      <div class="lineup-item">
+        <img src="IMG/LUISE/happybot.png" alt="happybot">
+      </div>
+      <div class="lineup-item">
+        <img src="IMG/DOG IDL.png" alt="idldog">
+      </div>
+      <div class="lineup-item">
+        <img src="IMG/LUISE/standardlyricist.png" alt="standardlyricist">
+      </div>
+      <div class="lineup-item">
+        <img src="IMG/LUISE/standard bug.png" alt="standardbug">
+      </div>
+    </div>
+
+    <div class="lineup-container lineup2">
+      <div class="lineup-item">
+        <img src="IMG/LUISE/standardbot.png" alt="standardbot">
+      </div>
+      <div class="lineup-item">
+        <img src="IMG/LUISE/prettydog.png" alt="prettydog">
+      </div>
+      <div class="lineup-item">
+        <img src="IMG/ANGRY _.png" alt="angrylyricist">
+      </div>
+      <div class="lineup-item">
+        <img src="IMG/BUG PHOTO.png" alt="photobug">
+      </div>
+    </div>
+
+    <div class="lineup-container lineup3">
+      <div class="lineup-item">
+        <img src="IMG/BOT CHEER.png" alt="cheerbot">
+      </div>
+      <div class="lineup-item">
+        <img src="IMG/LUISE/standarddog.png" alt="standarddog">
+      </div>
+      <div class="lineup-item">
+        <img src="IMG/LUISE/lyricist.png" alt="lyricist">
+      </div>
+      <div class="lineup-item">
+        <img src="IMG/LUISE/prettybug.png" alt="prettybug">
+      </div>
+    </div>
+  </div>
+
+    <div class="stagebackdrop">
+    <img src="IMG/STAGE/stagebackdrop.png">
+  </div>  
+
+  <div class="crowd">
+    <img src="IMG/STAGE/crowd.png">
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="scripts.js"></script>
+
 </body>
 </html>

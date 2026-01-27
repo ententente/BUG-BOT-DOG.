@@ -8,7 +8,6 @@
 
 body {
   background-color: #000;
-  padding: 20px;
   justify-content: center;
   flex-direction: column;
 }
@@ -96,7 +95,7 @@ body {
 
 .nav-container {
   position: absolute;
-  transform: translateY(0) rotate(1deg);
+  transform: translateY(0) rotate(1deg) translateY(-600px);
   width: min(250px, 90vw);
   background: #ffc107;
   border: 3px solid #fff;
@@ -107,6 +106,7 @@ body {
   display: block;
   flex-direction: column;
   gap: 16px;
+  margin-left: 50px;
 }
 
 .nav-container:before {
@@ -114,7 +114,7 @@ body {
   position: absolute;
   top: -12px;
   left: 50%;
-  transform: translateX(-50%) rotate(-2deg);
+  transform: translateX(-50%) rotate(-2deg) translateY(-600px);
   width: 120%;
   height: 25px;
   background: var(--tape-gray);
@@ -161,6 +161,14 @@ body {
   margin: 0 auto;
 }
 
+.disappear1{
+  animation: hideAfter 4s forwards;
+}
+
+.disappear2{
+  animation: ;
+}
+
 @font-face {
     font-family: 'Facade';
     src: url('FONTS/Facade-Ouest.otf');
@@ -171,15 +179,15 @@ body {
 #indexText {
   position: relative;
   font-size: 2rem;
-  text-align: center;
   font-family: 'Facade';
+  margin-left: 400px;
+  margin-right: 300px;
   line-height: 2rem;
   background-color: #FFC107;
   rotate: 2deg;
   padding-bottom: 20px;
   padding-top: 20px;
-  display: block;
-  margin-left: 300px; 
+ 
   text-align: center;
   box-shadow: 0 6px 16px rgba(0,0,0,0.25);
   outline: 3px solid #fff;
@@ -188,6 +196,7 @@ body {
 .spaceText1 {
   position: sticky;
   top: 0;
+  font-family: 'Facade';
   color: #fff;
   width: 60vw;
   text-align: center;
@@ -195,39 +204,55 @@ body {
 }
 
 .spaceText2{
-  position: relative;
-  rotate: 2deg;
-  display: block;
+  position: sticky;
+  top: 30vh;
+  right: 30vw;
+  font-family: 'Facade';
   color: #fff;
-  margin-bottom: 20px;
-  margin-left: 0px;
+  width: 60vw;
+  text-align: center;
+  rotate: 3deg;
 }
 
 .spaceText3{
-  position: relative;
-  rotate: 1deg;
-  color: #fff;
-  display: block;
-  margin-left: 300px; 
-}
-
-#spaceText {
-  color: #fff;
-  font-size: 1rem;
-  text-align: center;
+  position: sticky;
   font-family: 'Facade';
-  line-height: 2rem;
-  padding-bottom: 20px;
-  padding-top: 20px;
+  top: 60vh;
+  right: 60vw;
+  color: #fff;
+  width: 60vw;
   text-align: center;
+  rotate: 3deg; 
 }
 
 .space {
   position: absolute;
 }
 
+#spaceBtn1 {
+  text-align: center;
+  font-family: 'Facade';
+  align-items: center;
+}
+
+#spaceBtn2 {
+  text-align: center;
+  font-family: 'Facade';
+  align-items: center;
+}
+
+#spaceBtn3 {
+  text-align: center;
+  font-family: 'Facade';
+  align-items: center;
+}
+
 .spaceLink{
+  position: fixed;
+  bottom: 10vh;
+  right: 10vw;
   color: white;
+  font-family: 'Facade';
 }
 
 .subpage {
@@ -632,7 +657,7 @@ img:hover,
 }
 
 .stagebackdrop {
-  position: fixed;
+  position: relative;
   width:100vw;
   height: auto;
   bottom: 0;
@@ -646,7 +671,8 @@ img:hover,
 }
 
 .crowd {
-  position: fixed;
+  position: relative;
+  transform: translateY(-762px);
   width:100vw;
   height: auto;
   bottom: 0;
@@ -661,7 +687,8 @@ img:hover,
 
 .us-button{
   display: block;
-  margin: auto;
+  margin-left: 100px;
+  margin-right: 400px;
   text-align: center;
   margin-top: 12px;
   padding: 10px 16px;
@@ -669,7 +696,7 @@ img:hover,
   font-family: 'Facade', sans-serif;
   background: var(--pink);
   color: #fff;
-  border: 2px solid #fff;
+  border: 5px solid #fff;
   cursor: pointer;
   transition: all 0.15s ease;
   rotate: 2deg;
@@ -677,12 +704,13 @@ img:hover,
 
 /* Lineup switcher */
 .overlay-lineup {
-  position: absolute;    /* anchor on the page */
+  position: relative;    /* anchor on the page */
   width: fit-content;
   height: auto;          /* let it grow to the images */
   display: flex;
   flex-direction: row;
   gap: 8px;
+  align-items: end;
   pointer-events: auto;
   z-index: 100;
 }
@@ -728,7 +756,8 @@ img:hover,
 }
 
 .lineup-container {
-  position: absolute;
+  position: relative;
+  align-items: center;
   top: 0;
   left: 0;
   display: none;
@@ -753,4 +782,11 @@ img:hover,
   cursor: pointer;
   transition: all 0.15s ease;
   rotate: 2deg;
+}
+
+.star-overlay {
+  position:fixed;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
 }
