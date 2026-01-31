@@ -297,3 +297,22 @@ Div disappears
 
 
 this can be repeated forever
+
+
+TO DO
+- main page + this is us page combined DONE
+- map character intro to stage DONE
+- make header and information dissapear
+- loading page
+- dialoge options on hover on lyrics page
+- 2 more liminal spaces
+- about page
+
+      "?!? Has a drug problem. That’s rumoured at least. <u>Have some decency will you. That’s speculation.</u>",
+      "<b>But hey, Pete wentz created his best work during the height of addiction.</b>",
+      "Sometimes you can’t change how brains work, but the pop culture we’ve all experienced has already given",
+      "us a solution. A story bead we’ve grown used to, didn’t we. So we fall right back into that.",
+      "A solution we are not likely to change.",
+      "Just follow. In the end ?!? is but a girl. <u>Give them a break.</u><b>Littlemissuscantmakeupamindatall.</b>",
+      "?!? already had some musical projects. Most of them faded out, this is the band they’ve been a part of the longest.",
+      "<b>Well not an essentially part.</b> <u>I mean it, give them a break will you?</u>"

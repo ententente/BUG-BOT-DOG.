@@ -5,54 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>lyrics</title>
   <link rel="stylesheet" href="style.css" />
+  <!-- Needed for scripts.js draggable guard; prevents $ undefined -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 </head>
 <body>
 
-    <div class="paper-overlay"></div>
-    
+  <div class="paper-overlay"></div>
+  
   <div class="global-overlay">
     <a class="overlay-bug" href="index.html" aria-label="Back to home">
       <img src="IMG/CURSOR/ATTENTION.png" alt="Bug photo">
     </a>
-    <div class="overlay-cursors">
-    <div class="cursor-container">
-        <div class="cursor-item">
+    <div class="global-overlay">
+      <div class="overlay-cursors">
+        <div class="cursor-container">
+          <div class="cursor-item">
             <img src="IMG/CURSOR/BOT%20CUR.png" alt="Bot Cursor">
-            <div class="textbubble">I am the Bot Cursor!</div>
-        </div>
-
-        <div class="cursor-item">
+            <div class="textbubble"><b>THIS IS MY BAND</b></div>
+          </div>
+          <div class="cursor-item">
             <img src="IMG/CURSOR/BUG%20CUR.png" alt="Bug Cursor">
-            <div class="textbubble">I am the Bug Cursor!</div>
-        </div>
-
-        <div class="cursor-item">
+            <div class="textbubble"><u>a bit invasive isn't it</u></div>
+          </div>
+          <div class="cursor-item">
             <img src="IMG/CURSOR/DOG%20CUR.png" alt="Dog Cursor">
-            <div class="textbubble">I am the Dog Cursor!</div>
-        </div>
-
-        <div class="cursor-item">
+            <div class="textbubble"><i>I am happy to be here</i></div>
+          </div>
+          <div class="cursor-item">
             <a href="space.html">
               <img src="IMG/CURSOR/_!_ CURSOR.png" alt="Special Cursor">
             </a>
-            <div class="textbubble">I am the Special Cursor!</div>
+            <div class="textbubble"><s>i have no role really</s></div>
+          </div>
         </div>
-    </div>
+      </div>
     </div>
   </div>
 
+  <!-- Founding story trigger + note -->
+  <div class="bug-note-wrapper">
+    <button id="founding-btn" class="founding-btn" type="button">founding story</button>
     <div class="bug-note cover-block">
-        <div class="tape-strip"></div>
-        <p>
-            They founded themselves a few years ago. Must have been around new years eve.
-            In a cabin somewhere in scandinavia. A lot of acid involved. Rumor has it.
-            But that's where/when their first cds are dated. Three of a kind.
-            Bot and ?!? Would only meet when they unknowingly moved into the same building.
-            Unbeknownst to them they had lived in the same house two years before that.
-            That's at least what Bot swears by but ?!? Had noticed bot before.
-            They are just too proud to admit it. That was before ?!? had started to smoke.
-        </p>
+      <div class="tape-strip"></div>
+      <div id="typedtextBUGNOTE" style="font-family: 'Facade';"></div>
     </div>
+  </div>
 
   <main class="layout">
     <section class="covers-column">
@@ -110,7 +108,6 @@
             lets be close friends there<br>
             the kind that tells each other everything<br>
             i believed that story you felt rare <br>
-
           </p>
         </div>
       </article>
@@ -304,30 +301,6 @@
     </aside>
   </main>
   
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".cover-block").forEach((block) => {
-    const img = block.querySelector(".cover-large");
-    const btn = block.querySelector(".lyrics-toggle");
-    const targetId = btn ? btn.getAttribute("data-target") : null;
-    const lyricsEl = targetId ? document.getElementById(targetId) : null;
-
-    if (!img || !btn || !lyricsEl) {
-      console.warn("Skipping block (missing img/btn/lyrics):", { img, btn, lyricsEl, block });
-      return;
-    }
-
-    const toggleLyrics = () => {
-      const isOpen = lyricsEl.classList.toggle("open");
-      btn.textContent = isOpen ? "I'VE HAD ENOUGH" : "GET TEXT";
-    };
-
-    img.addEventListener("click", toggleLyrics);
-    btn.addEventListener("click", toggleLyrics);
-  });
-});
-</script>
-
-
+  <script src="scripts.js"></script>
 </body>
 </html>
