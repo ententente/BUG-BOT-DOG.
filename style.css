@@ -711,3 +711,271 @@ img:hover,
 .switch-lineup:hover { background: var(--pink-dark); transform: rotate(-3deg); }
 
 .star-overlay { position: fixed; width: 100vw; height: 100vh; pointer-events: none; transform: translateY(-20vh) scale(140%); }
+
+/* ===================== MOBILE MODE ===================== */
+@media (max-width: 800px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  .cover-large,
+  .thumb,
+  .cursor-item,
+  .lineup-item {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #header {
+    width: 86vw;
+    padding-top: 10vw;
+  }
+
+  #indexText {
+    width: calc(100% - 48px);
+    margin: 24px auto;
+    font-size: 16px;
+  }
+
+  #aboutText {
+    width: calc(100% - 48px);
+    margin: 22vh auto 24px;
+    font-size: 14px;
+  }
+
+  #main {
+    width: 100%;
+  }
+
+  .nav-container {
+    position: relative;
+    width: calc(100% - 32px);
+    margin: 24px auto;
+    padding: 12px;
+    transform: none;
+  }
+
+  .paper {
+    min-width: 0;
+    min-height: 150px;
+    width: calc(100% - 32px);
+    font-size: 24px;
+  }
+
+  .us-button {
+    max-width: calc(100% - 32px);
+    font-size: 32px;
+  }
+
+  .member-buttons-row {
+    width: calc(100% - 24px);
+  }
+
+  .member-btn,
+  .member-btn-compact {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .member-sidebar {
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    max-height: 55vh;
+  }
+
+  .member-sidebar #typedtextBOT,
+  .member-sidebar #typedtextBUG,
+  .member-sidebar #typedtextDOG,
+  .member-sidebar #typedtextQMARK {
+    font-size: 14px;
+  }
+
+  .overlay-bug img {
+    width: 110px;
+    padding: 8px;
+  }
+
+  .overlay-cursors {
+    bottom: 8px;
+    left: 8px;
+  }
+
+  .cursor-container {
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .cursor-item img {
+    width: clamp(52px, 17vw, 72px);
+  }
+
+  .textbubble {
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .cursor-item.touch-active .textbubble,
+  .lineup-item.touch-active .textbubble {
+    display: block;
+  }
+
+  .switch-lineup {
+    width: calc(100% - 32px);
+    font-size: clamp(24px, 8vw, 42px);
+  }
+
+  .overlay-lineup {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .lineup-container.active {
+    width: 100%;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .lineup-item {
+    flex: 1 1 22%;
+    max-width: 24%;
+  }
+
+  .lineup-item img,
+  .overlay-lineup img {
+    width: 100%;
+  }
+
+  main.layout {
+    flex-direction: column;
+    width: 100%;
+    padding: 16px 12px;
+  }
+
+  .covers-column {
+    width: 100%;
+  }
+
+  .cover-block {
+    width: auto;
+  }
+
+  .lyrics-toggle {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .lyrics {
+    font-size: 16px;
+  }
+
+  .thumbs-column {
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    width: 100%;
+    max-height: none;
+    padding: 8px 0;
+    background: #000;
+  }
+
+  .thumb {
+    width: 56px;
+  }
+
+  .bug-note-wrapper {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: calc(100% - 32px);
+    margin: 16px auto;
+  }
+
+  .founding-btn {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .bug-note {
+    width: auto;
+    max-height: 55vh;
+  }
+
+  .bug-note p,
+  #typedtextBUGNOTE {
+    font-size: 15px;
+  }
+
+  .space-body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 16px 80px;
+  }
+
+  .space-body > img {
+    width: 34vw !important;
+    top: 6vh !important;
+    right: 4vw !important;
+  }
+
+  #spaceBtn1,
+  #spaceBtn2,
+  #spaceBtn3 {
+    position: relative !important;
+    display: block;
+    top: auto !important;
+    left: auto !important;
+    min-height: 44px;
+    margin: 12px 0;
+    font-size: 16px;
+  }
+
+  #spaceBtn2,
+  #spaceBtn3 {
+    transform: none !important;
+  }
+
+  .spaceText1,
+  .spaceText2,
+  .spaceText3 {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    font-size: 16px;
+    transform: none;
+  }
+
+  .spaceLink {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 1000;
+    font-size: 16px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .us-button:hover,
+  .founding-btn:hover,
+  .lyrics-toggle:hover,
+  .member-btn:hover,
+  .switch-lineup:hover,
+  .overlay-bug:hover,
+  .cursor-item img:hover,
+  .thumb:hover {
+    transform: none;
+  }
+
+  .cursor-item,
+  .lineup-item {
+    touch-action: none;
+  }
+}

@@ -307,3 +307,70 @@ initAfterDomReady(() => {
     });
   }
 });
+
+/* Mobile touch support */
+const isMobile = window.matchMedia('(max-width: 800px), (pointer: coarse)').matches;
+
+if (isMobile) {
+  // jQuery UI mouse dragging is not reliable on mobile; use Pointer Events.
+  if (window.jQuery) {
+    $('.cursor-item, .lineup-item').draggable('destroy');
+  }
+
+  document.querySelectorAll('.cursor-item, .lineup-item').forEach((item) => {
+    let pointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let left = 0;
+    let top = 0;
+    let moved = false;
+
+    item.style.position = 'relative';
+
+    item.addEventListener('pointerdown', (event) => {
+      pointerId = event.pointerId;
+      const rect = item.getBoundingClientRect();
+      startX = event.clientX;
+      startY = event.clientY;
+      left = rect.left;
+      top = rect.top;
+      moved = false;
+      item.setPointerCapture(pointerId);
+    });
+
+    item.addEventListener('pointermove', (event) => {
+      if (event.pointerId !== pointerId) return;
+
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+      if (!moved) return;
+
+      item.style.position = 'fixed';
+      item.style.left = `${left + dx}px`;
+      item.style.top = `${top + dy}px`;
+      item.style.zIndex = '15000';
+    });
+
+    item.addEventListener('pointerup', (event) => {
+      if (event.pointerId !== pointerId) return;
+
+      if (!moved) {
+        document.querySelectorAll('.cursor-item.touch-active, .lineup-item.touch-active')
+          .forEach((active) => {
+            if (active !== item) active.classList.remove('touch-active');
+          });
+        item.classList.toggle('touch-active');
+      }
+
+      if (item.hasPointerCapture(pointerId)) {
+        item.releasePointerCapture(pointerId);
+      }
+      pointerId = null;
+    });
+
+    item.addEventListener('pointercancel', () => {
+      pointerId = null;
+    });
+  });
+}

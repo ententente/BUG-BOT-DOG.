@@ -6,16 +6,33 @@
     <link href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.3/themes/smoothness/jquery-ui.css" rel="stylesheet" type="text/css"/>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.3/jquery-ui.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-        #divContainer, #divResize { 
-            border: dashed 1px #CCC; 
-            width: 120px; 
-            height: 120px; 
-            padding: 5px; 
-            margin: 5px; 
-            cursor: move; 
-            float: left 
-        } 
+        #divContainer,
+  #divResize {
+  border: dashed 1px #CCC;
+  width: 120px;
+  height: 120px;
+  padding: 5px;
+  margin: 5px;
+  cursor: move;
+  touch-action: none;
+  box-sizing: border-box;
+}
+
+@media (max-width: 800px) {
+  body {
+    margin: 0;
+  }
+
+  #divContainer,
+  #divResize {
+    float: none;
+    width: calc(50vw - 20px);
+    max-width: 180px;
+    height: 120px;
+  }
+}
     </style>
 </head>
 <body>
