@@ -509,7 +509,7 @@ img:hover,
   .bug-note-wrapper { width: 95vw; }
 }
 
-.paper-overlay {
+/* .paper-overlay {
   position: fixed;
   inset: 0;
   z-index: 99999;
@@ -518,7 +518,7 @@ img:hover,
   background: url("IMG/PAPER.png");
   mix-blend-mode: screen;
   opacity: 0.35;
-}
+} */
 
 #border {
   position: fixed;

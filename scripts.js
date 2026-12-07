@@ -13,10 +13,17 @@ if (container) {
 if (window.jQuery) {
   $(document).ready(function () {
     if ($.fn && typeof $.fn.draggable === 'function') {
-      $('img').draggable({
+      // IMPORTANT:
+      // Drag the WRAPPERS that contain BOTH the image and the .textbubble,
+      // so the bubble always moves with the image.
+      $('.cursor-item, .lineup-item').draggable({
         cancel: '.overlay-bug img, .crowd, .stagebackdrop',
         containment: 'document',
       });
+
+      // Do NOT make the inner images draggable too, otherwise you can drag the img
+      // without moving its wrapper (and the bubble would "detach").
+      // (Original 'img' draggable is intentionally removed for attached bubbles.)
     } else {
       console.warn('jQuery UI draggable not loaded; images not draggable.');
     }
